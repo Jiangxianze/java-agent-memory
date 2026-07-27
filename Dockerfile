@@ -4,7 +4,7 @@ WORKDIR /workspace
 COPY . .
 RUN mvn -B -ntp -pl memory-server -am package -DskipTests
 
-FROM eclipse-temurin:21-jre
+FROM eclipse-temurin:25-jre
 
 WORKDIR /app
 COPY --from=build /workspace/memory-server/target/memory-server-*.jar /app/java-agent-memory.jar
