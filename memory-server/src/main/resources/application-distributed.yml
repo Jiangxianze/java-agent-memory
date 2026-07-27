@@ -1,0 +1,29 @@
+spring:
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+  ai:
+    vectorstore:
+      type: milvus
+      milvus:
+        initialize-schema: true
+        database-name: default
+        collection-name: agent_memory
+        embedding-dimension: ${EMBEDDING_DIMENSIONS:384}
+        index-type: HNSW
+        index-parameters: '{"M":16,"efConstruction":64}'
+        metric-type: COSINE
+        client:
+          host: ${MILVUS_HOST:localhost}
+          port: ${MILVUS_PORT:19530}
+
+agent-memory:
+  mode: distributed
+  redis-prefix: "jam:"
+
+management:
+  health:
+    redis:
+      enabled: true
