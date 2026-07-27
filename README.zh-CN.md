@@ -1,6 +1,8 @@
 # Java Agent Memory
 
-[English](README.md) · [架构说明](docs/architecture.md) · [API 示例](docs/api.md)
+**语言：** [English](README.md) · 简体中文
+
+[架构说明](docs/architecture.md) · [API 示例](docs/api.md)
 
 一个面向 Java AI Agent 的可解释、多层记忆引擎。
 

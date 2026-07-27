@@ -4,7 +4,9 @@
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/Jiangxianze/java-agent-memory?style=social)](https://github.com/Jiangxianze/java-agent-memory/stargazers)
 
-[中文文档](README.zh-CN.md) · [Architecture](docs/architecture.md) · [API examples](docs/api.md)
+**Languages:** English · [简体中文](README.zh-CN.md)
+
+[Architecture](docs/architecture.md) · [API examples](docs/api.md)
 
 An explainable, multi-level memory engine for Java AI agents.
 
