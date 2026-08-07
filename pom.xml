@@ -50,6 +50,7 @@
         <module>memory-store-milvus</module>
         <module>memory-spring-boot-starter</module>
         <module>memory-server</module>
+        <module>tools/memscope</module>
     </modules>
 
     <properties>

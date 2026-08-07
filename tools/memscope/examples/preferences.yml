@@ -1,0 +1,40 @@
+name: preference lifecycle
+scope:
+  tenantId: fixture
+  userId: alice
+  agentId: assistant
+  sessionId: memscope-run
+phases:
+  - name: initial recall
+    add:
+      - id: theme-old
+        content: Alice prefers light mode for the interface.
+        memoryKey: preference.theme
+      - id: location
+        content: Alice lives in Shanghai.
+        memoryKey: profile.location
+    queries:
+      - id: initial-theme
+        query: Which interface theme does Alice prefer?
+        topK: 1
+        expected:
+          - light mode
+        forbidden:
+          - dark mode
+  - name: update and forget
+    delete:
+      - theme-old
+    add:
+      - id: theme-new
+        content: Alice now prefers dark mode for the interface.
+        memoryKey: preference.theme
+    queries:
+      - id: updated-theme
+        query: Which dark interface theme does Alice prefer now?
+        topK: 1
+        expected:
+          - dark mode
+        forbidden:
+          - light mode
+        mustForget:
+          - light mode

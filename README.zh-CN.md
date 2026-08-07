@@ -21,6 +21,7 @@ Key；需要持久化和扩展时，切换配置即可使用 Redis + Milvus。
 - 创建、替换、重复跳过、删除都有审计事件。
 - tenant/user/agent/session 四级作用域隔离。
 - 核心层只依赖 Java，可替换模型、向量库和存储实现。
+- 内置 MemScope，可用统一场景比较召回、精度、错误记忆、遗忘、延迟和成本。
 
 ## 一分钟运行
 
@@ -95,11 +96,30 @@ Java Agent Memory 不是 Mem0 的 Java 翻译版，也没有复制它的代码�
 目前更强。本项目的目标是在 Java 原生体验和可解释生命周期上形成清晰优势，
 而不是宣称在所有场景都更好。
 
+## 使用 MemScope 评测记忆
+
+仓库中的 [`tools/memscope`](tools/memscope) 是一个与 Provider 无关的评测 CLI，
+可把同一份 YAML 生命周期场景运行在 Java Agent Memory、Mem0 V3 或确定性 JSON
+Baseline 上。
+
+```bash
+./mvnw -B -ntp -pl tools/memscope -am package
+java -jar tools/memscope/target/memscope.jar \
+  --scenario tools/memscope/examples/preferences.yml \
+  --adapter json \
+  --output-dir target/memscope \
+  --min-recall 0.9
+```
+
+每次运行生成 `result.json`、单文件 `report.html` 和兼容 Shields 的
+`badge.json`。传入 `--baseline previous/result.json` 可以计算两次运行的差异。
+Java Agent Memory 与 Mem0 REST 用法见 [MemScope README](tools/memscope/README.md)。
+
 ## 接下来
 
 - Redis Stream 异步提取、重试和死信队列
 - 可插拔 reranker 与生产级 embedding 示例
-- 公开评测数据集和召回/延迟 Benchmark
+- 扩充公开 MemScope 数据集并发布可复现的 Provider 对比结果
 - MCP Server
 - 批量导入导出与保留策略
 - Redis、Milvus Testcontainers 集成测试
