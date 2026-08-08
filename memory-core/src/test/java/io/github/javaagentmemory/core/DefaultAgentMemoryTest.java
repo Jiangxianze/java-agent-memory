@@ -69,10 +69,10 @@ class DefaultAgentMemoryTest {
 
         assertThat(added.results()).hasSize(1);
         assertThat(result.results()).hasSize(1);
-        assertThat(result.results().getFirst().memory().content())
+        assertThat(result.results().get(0).memory().content())
                 .isEqualTo("Alice prefers dark mode");
-        assertThat(result.results().getFirst().score().finalScore()).isPositive();
-        assertThat(result.results().getFirst().score().semantic()).isBetween(0.0, 1.0);
+        assertThat(result.results().get(0).score().finalScore()).isPositive();
+        assertThat(result.results().get(0).score().semantic()).isBetween(0.0, 1.0);
     }
 
     @Test
@@ -112,14 +112,14 @@ class DefaultAgentMemoryTest {
                 "preference.theme",
                 "request-new"));
 
-        var originalId = original.results().getFirst().memoryId();
+        var originalId = original.results().get(0).memoryId();
         assertThat(memory.get(originalId)).isEmpty();
         assertThat(memory.history(originalId))
                 .extracting(event -> event.type())
                 .containsExactly(MemoryEventType.ADDED, MemoryEventType.SUPERSEDED);
-        assertThat(replacement.results().getFirst().status())
+        assertThat(replacement.results().get(0).status())
                 .isEqualTo(MemoryWriteStatus.SUPERSEDED);
-        assertThat(replacement.results().getFirst().supersededMemoryId())
+        assertThat(replacement.results().get(0).supersededMemoryId())
                 .isEqualTo(originalId);
     }
 
@@ -141,7 +141,7 @@ class DefaultAgentMemoryTest {
                 true));
 
         assertThat(result.results()).hasSize(1);
-        assertThat(result.results().getFirst().score().workingMemoryBoost()).isPositive();
+        assertThat(result.results().get(0).score().workingMemoryBoost()).isPositive();
     }
 
     @Test
@@ -160,8 +160,8 @@ class DefaultAgentMemoryTest {
                 "preference.theme",
                 "working-request"));
 
-        assertThat(memory.get(durable.results().getFirst().memoryId())).isPresent();
-        assertThat(memory.history(durable.results().getFirst().memoryId()))
+        assertThat(memory.get(durable.results().get(0).memoryId())).isPresent();
+        assertThat(memory.history(durable.results().get(0).memoryId()))
                 .extracting(event -> event.type())
                 .containsExactly(MemoryEventType.ADDED);
     }

@@ -19,9 +19,9 @@ class MemoryServerApplicationTest {
 
     @Test
     void storesAndRetrievesAnExplainableMemory() throws Exception {
-        try (HttpClient client = HttpClient.newHttpClient()) {
-            HttpResponse<String> addResponse = client.send(
-                    post("/api/v1/memories", """
+        HttpClient client = HttpClient.newHttpClient();
+        HttpResponse<String> addResponse = client.send(
+                post("/api/v1/memories", """
                             {
                               "scope": {"userId": "demo-user"},
                               "content": "The user prefers dark mode.",
@@ -30,40 +30,39 @@ class MemoryServerApplicationTest {
                               "memoryKey": "preference.theme"
                             }
                             """),
-                    HttpResponse.BodyHandlers.ofString());
+                HttpResponse.BodyHandlers.ofString());
 
-            assertThat(addResponse.statusCode()).isEqualTo(201);
-            assertThat(addResponse.body()).contains("\"status\":\"ADDED\"");
+        assertThat(addResponse.statusCode()).isEqualTo(201);
+        assertThat(addResponse.body()).contains("\"status\":\"ADDED\"");
 
-            HttpResponse<String> searchResponse = client.send(
-                    post("/api/v1/memories/search", """
+        HttpResponse<String> searchResponse = client.send(
+                post("/api/v1/memories/search", """
                             {
                               "scope": {"userId": "demo-user"},
                               "query": "Which interface theme does the user like?",
                               "topK": 3
                             }
                             """),
-                    HttpResponse.BodyHandlers.ofString());
+                HttpResponse.BodyHandlers.ofString());
 
-            assertThat(searchResponse.statusCode()).isEqualTo(200);
-            assertThat(searchResponse.body())
-                    .contains("The user prefers dark mode.")
-                    .contains("\"finalScore\":");
+        assertThat(searchResponse.statusCode()).isEqualTo(200);
+        assertThat(searchResponse.body())
+                .contains("The user prefers dark mode.")
+                .contains("\"finalScore\":");
 
-            HttpResponse<String> healthResponse = client.send(
-                    get("/actuator/health"),
-                    HttpResponse.BodyHandlers.ofString());
-            assertThat(healthResponse.statusCode()).isEqualTo(200);
-            assertThat(healthResponse.body()).contains("\"status\":\"UP\"");
+        HttpResponse<String> healthResponse = client.send(
+                get("/actuator/health"),
+                HttpResponse.BodyHandlers.ofString());
+        assertThat(healthResponse.statusCode()).isEqualTo(200);
+        assertThat(healthResponse.body()).contains("\"status\":\"UP\"");
 
-            HttpResponse<String> openApiResponse = client.send(
-                    get("/v3/api-docs"),
-                    HttpResponse.BodyHandlers.ofString());
-            assertThat(openApiResponse.statusCode()).isEqualTo(200);
-            assertThat(openApiResponse.body())
-                    .contains("\"title\":\"Java Agent Memory API\"")
-                    .contains("/api/v1/memories/search");
-        }
+        HttpResponse<String> openApiResponse = client.send(
+                get("/v3/api-docs"),
+                HttpResponse.BodyHandlers.ofString());
+        assertThat(openApiResponse.statusCode()).isEqualTo(200);
+        assertThat(openApiResponse.body())
+                .contains("\"title\":\"Java Agent Memory API\"")
+                .contains("/api/v1/memories/search");
     }
 
     private HttpRequest post(String path, String body) {

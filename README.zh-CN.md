@@ -13,7 +13,7 @@ Key；需要持久化和扩展时，切换配置即可使用 Redis + Milvus。
 
 ## 核心特点
 
-- Java 21、Spring Boot 4、Spring AI 2 原生实现。
+- Java 17+、Spring Boot 4、Spring AI 2 原生实现。
 - `WORKING`、`SEMANTIC`、`EPISODIC`、`PROCEDURAL` 四种记忆类型。
 - 工作记忆支持 TTL，长期记忆进入向量库。
 - 检索结果返回语义、关键词、实体、时效性和工作记忆加权明细。
@@ -25,7 +25,7 @@ Key；需要持久化和扩展时，切换配置即可使用 Redis + Milvus。
 
 ## 一分钟运行
 
-需要 JDK 21，不需要提前安装 Maven：
+需要 JDK 17+，不需要提前安装 Maven：
 
 ```bash
 ./mvnw -B -ntp test
